@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu Nombre - Fotografía</title>
+    
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Carga de la fuente Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Iconos (Lucide) -->
+    <script src="https://unpkg.com/lucide-react@latest/dist/umd/lucide-react.js"></script>
+
+    <style>
+        /* Usamos la fuente Inter como predeterminada */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Estilos para la barra de scroll (opcional pero estético) */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1f2937; /* gray-800 */
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4b5563; /* gray-600 */
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6b7280; /* gray-500 */
+        }
+
+        /* Pequeña animación para la aparición del modal */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .modal-content {
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        /* Para el overlay con efecto blur (backdrop-blur) */
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white antialiased">
+
+    <!-- Contenedor Principal -->
+    <div class="container mx-auto max-w-5xl p-4 md:p-8">
+
+        <!-- ===== SECCIÓN DE PERFIL ===== -->
+        <header class="flex flex-col sm:flex-row items-center sm:items-start space-y-4 sm:space-y-0 sm:space-x-8 md:space-x-12 mb-8">
+            
+            <!-- Foto de Perfil -->
+            <div class="flex-shrink-0">
+                <img 
+                    src="https://placehold.co/150x150/6366F1/FFFFFF?text=Tu+Foto&font=inter" 
+                    alt="Foto de perfil"
+                    class="w-28 h-28 sm:w-36 sm:h-36 rounded-full border-4 border-gray-700 shadow-lg"
+                    onerror="this.src='https://placehold.co/150x150/6366F1/FFFFFF?text=Error&font=inter'"
+                >
+            </div>
+            
+            <!-- Información de Perfil -->
+            <div class="flex-grow flex flex-col items-center sm:items-start">
+                
+                <!-- Nombre de Usuario y Botones -->
+                <div class="flex flex-col sm:flex-row items-center sm:space-x-4 w-full sm:w-auto">
+                    <h1 class="text-3xl font-light text-gray-200 mb-2 sm:mb-0">@tu.usuario.foto</h1>
+                    <div class="flex space-x-2">
+                        <a href="mailto:tuemail@ejemplo.com" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors duration-200">
+                            Contactar
+                        </a>
+                        <a href="#galeria" class="bg-gray-700 hover:bg-gray-600 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors duration-200">
+                            Ver Galería
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Estadísticas (Versión Portafolio) -->
+                <div class="flex space-x-6 sm:space-x-8 my-4">
+                    <div><span class="font-semibold">128</span> <span class="text-gray-400">Publicaciones</span></div>
+                    <div><span class="font-semibold">94</span> <span class="text-gray-400">Clientes</span></div>
+                    <div><span class="font-semibold">8+</span> <span class="text-gray-400">Años Exp.</span></div>
+                </div>
+
+                <!-- Bio -->
+                <div>
+                    <h2 class="text-xl font-semibold">Tu Nombre</h2>
+                    <p class="text-gray-300 text-sm mt-1">Fotógrafa Profesional 📸</p>
+                    <p class="text-gray-400 text-sm mt-2 max-w-md">
+                        Especialista en retratos, bodas y fotografía de producto.
+                        Capturando momentos que cuentan historias.
+                        <br>
+                        Disponible para proyectos en [Tu Ciudad/País] y remotamente.
+                    </p>
+                    <a href="https://tuenlace.com" class="text-blue-400 hover:text-blue-300 text-sm font-semibold mt-1" target="_blank" rel="noopener noreferrer">
+                        tuenlace.com
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- ===== SECCIÓN DE HISTORIAS DESTACADAS (SERVICIOS) ===== -->
+        <section class="mb-8">
+            <div class="flex space-x-4 overflow-x-auto pb-4">
+                
+                <!-- Destacada 1: Retratos -->
+                <div class="flex flex-col items-center flex-shrink-0 space-y-1 cursor-pointer group">
+                    <div class="w-20 h-20 p-1 rounded-full bg-gradient-to-r from-yellow-400 via-red-500 to-pink-500 group-hover:scale-105 transition-transform">
+                        <div class="bg-gray-900 p-1 rounded-full">
+                            <img src="https://placehold.co/80x80/EC4899/FFFFFF?text=Retratos&font=inter" alt="Retratos" class="w-full h-full rounded-full object-cover">
+                        </div>
+                    </div>
+                    <span class="text-xs font-semibold">Retratos</span>
+                </div>
+
+                <!-- Destacada 2: Bodas -->
+                <div class="flex flex-col items-center flex-shrink-0 space-y-1 cursor-pointer group">
+                    <div class="w-20 h-20 p-1 rounded-full bg-gradient-to-r from-yellow-400 via-red-500 to-pink-500 group-hover:scale-105 transition-transform">
+                         <div class="bg-gray-900 p-1 rounded-full">
+                            <img src="https://placehold.co/80x80/F87171/FFFFFF?text=Bodas&font=inter" alt="Bodas" class="w-full h-full rounded-full object-cover">
+                        </div>
+                    </div>
+                    <span class="text-xs font-semibold">Bodas</span>
+                </div>
+
+                <!-- Destacada 3: Productos -->
+                <div class="flex flex-col items-center flex-shrink-0 space-y-1 cursor-pointer group">
+                    <div class="w-20 h-20 p-1 rounded-full bg-gradient-to-r from-yellow-400 via-red-500 to-pink-500 group-hover:scale-105 transition-transform">
+                         <div class="bg-gray-900 p-1 rounded-full">
+                            <img src="https://placehold.co/80x80/34D399/FFFFFF?text=Producto&font=inter" alt="Producto" class="w-full h-full rounded-full object-cover">
+                        </div>
+                    </div>
+                    <span class="text-xs font-semibold">Producto</span>
+                </div>
+
+                <!-- Destacada 4: Naturaleza -->
+                <div class="flex flex-col items-center flex-shrink-0 space-y-1 cursor-pointer group">
+                    <div class="w-20 h-20 p-1 rounded-full bg-gradient-to-r from-yellow-400 via-red-500 to-pink-500 group-hover:scale-105 transition-transform">
+                         <div class="bg-gray-900 p-1 rounded-full">
+                            <img src="https://placehold.co/80x80/F59E0B/FFFFFF?text=Natura&font=inter" alt="Naturaleza" class="w-full h-full rounded-full object-cover">
+                        </div>
+                    </div>
+                    <span class="text-xs font-semibold">Naturaleza</span>
+                </div>
+
+                <!-- Destacada 5: Contacto -->
+                <div class="flex flex-col items-center flex-shrink-0 space-y-1 cursor-pointer group">
+                    <div class="w-20 h-20 p-1 rounded-full bg-gradient-to-r from-yellow-400 via-red-500 to-pink-500 group-hover:scale-105 transition-transform">
+                         <div class="bg-gray-900 p-1 rounded-full">
+                            <img src="https://placehold.co/80x80/8B5CF6/FFFFFF?text=Info&font=inter" alt="Contacto" class="w-full h-full rounded-full object-cover">
+                        </div>
+                    </div>
+                    <span class="text-xs font-semibold">Contacto</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===== SECCIÓN DE GALERÍA (PUBLICACIONES) ===== -->
+        <section id="galeria">
+            <!-- Pestañas (Simuladas) -->
+            <div class="border-t border-gray-700 flex justify-center">
+                <button class="text-sm font-semibold border-t-2 border-white -mt-px pt-3 px-8 text-white uppercase tracking-wider">
+                    Galería
+                </button>
+            </div>
+
+            <!-- Grid de Imágenes -->
+            <div class="grid grid-cols-3 gap-1 md:gap-4 mt-4">
+                
+                <!-- Array de imágenes de ejemplo -->
+                <!-- Puedes reemplazar estos `src` con tus propias fotos -->
+                <a href="#" class="grid-photo aspect-square block bg-gray-800 relative group" data-description="Una increíble sesión de retrato en la ciudad.">
+                    <img src="https://placehold.co/500x500/EC4899/FFFFFF?text=Foto+1&font=inter" alt="Foto 1 del portafolio" class="w-full h-full object-cover transition-opacity duration-300 group-hover:opacity-75">
+                </a>
+                
+                <a href="#" class="grid-photo aspect-square block bg-gray-800 relative group" data-description="Capturando el 'Sí, quiero' en un día inolvidable.">
+                    <img src="https://placehold.co/500x500/F87171/FFFFFF?text=Foto+2&font=inter" alt="Foto 2 del portafolio" class="w-full h-full object-cover transition-opacity duration-300 group-hover:opacity-75">
+                </a>
+
+                <a href="#" class="grid-photo aspect-square block bg-gray-800 relative group" data-description="Fotografía de producto para e-commerce.">
+                    <img src="https://placehold.co/500x500/34D399/FFFFFF?text=Foto+3&font=inter" alt="Foto 3 del portafolio" class="w-full h-full object-cover transition-opacity duration-300 group-hover:opacity-75">
+                </a>
+
+                <a href="#" class="grid-photo aspect-square block bg-gray-800 relative group" data-description="Amanecer en las montañas.">
+                    <img src="https://placehold.co/500x500/F59E0B/FFFFFF?text=Foto+4&font=inter" alt="Foto 4 del portafolio" class="w-full h-full object-cover transition-opacity duration-300 group-hover:opacity-75">
+                </a>
+                
+                <a href="#" class="grid-photo aspect-square block bg-gray-800 relative group" data-description="Detalles de una boda en la playa.">
+                    <img src="https://placehold.co/500x500/0EA5E9/FFFFFF?text=Foto+5&font=inter" alt="Foto 5 del portafolio" class="w-full h-full object-cover transition-opacity duration-300 group-hover:opacity-75">
+                </a>
+
+                <a href="#" class="grid-photo aspect-square block bg-gray-800 relative group" data-description="Sesión de fotos corporativa.">
+                    <img src="https://placehold.co/500x500/8B5CF6/FFFFFF?text=Foto+6&font=inter" alt="Foto 6 del portafolio" class="w-full h-full object-cover transition-opacity duration-300 group-hover:opacity-75">
+                </a>
+
+                <a href="#" class="grid-photo aspect-square block bg-gray-800 relative group" data-description="Fotografía de alimentos para un restaurante local.">
+                    <img src="https://placehold.co/500x500/D97706/FFFFFF?text=Foto+7&font=inter" alt="Foto 7 del portafolio" class="w-full h-full object-cover transition-opacity duration-300 group-hover:opacity-75">
+                </a>
+
+                <a href="#" class="grid-photo aspect-square block bg-gray-800 relative group" data-description="Explorando la arquitectura urbana.">
+                    <img src="https://placehold.co/500x500/6D28D9/FFFFFF?text=Foto+8&font=inter" alt="Foto 8 del portafolio" class="w-full h-full object-cover transition-opacity duration-300 group-hover:opacity-75">
+                </a>
+
+                <a href="#" class="grid-photo aspect-square block bg-gray-800 relative group" data-description="Momentos en familia.">
+                    <img src="https://placehold.co/500x500/10B981/FFFFFF?text=Foto+9&font=inter" alt="Foto 9 del portafolio" class="w-full h-full object-cover transition-opacity duration-300 group-hover:opacity-75">
+                </a>
+
+            </div>
+        </section>
+        
+        <!-- ===== FOOTER ===== -->
+        <footer class="text-center text-gray-600 text-xs mt-12 py-4 border-t border-gray-800">
+            © 2025 Tu Nombre Fotografía. Todos los derechos reservados.
+            <br>
+            Diseño inspirado en Instagram para portafolio profesional.
+        </footer>
+
+    </div>
+
+    <!-- ===== MODAL PARA VER IMAGEN (estilo Instagram) ===== -->
+    <div id="imageModal" class="fixed inset-0 modal-overlay z-50 hidden items-center justify-center p-4">
+        
+        <!-- Contenido del Modal -->
+        <div class="bg-gray-900 w-full max-w-5xl max-h-[90vh] rounded-lg shadow-2xl flex flex-col md:flex-row overflow-hidden modal-content">
+            
+            <!-- Contenedor de la Imagen -->
+            <div class="w-full md:w-2/3 bg-black flex items-center justify-center">
+                <img id="modalImage" src="" alt="Vista ampliada de la foto" class="object-contain max-h-[60vh] md:max-h-[90vh]">
+            </div>
+            
+            <!-- Contenedor de la Información -->
+            <div class="w-full md:w-1/3 p-4 flex flex-col">
+                <!-- Encabezado del Post -->
+                <div class="flex items-center space-x-3 pb-3 border-b border-gray-700">
+                    <img src="https://placehold.co/150x150/6366F1/FFFFFF?text=Tu+Foto&font=inter" alt="Foto de perfil" class="w-10 h-10 rounded-full">
+                    <div>
+                        <div class="font-semibold">@tu.usuario.foto</div>
+                        <div class="text-xs text-gray-400">Tu Ubicación</div>
+                    </div>
+                </div>
+                
+                <!-- Descripción -->
+                <div class="flex-grow py-4 overflow-y-auto">
+                    <p id="modalDescription" class="text-sm text-gray-300"></p>
+                </div>
+                
+                <!-- Pie de Post -->
+                <div class="pt-3 border-t border-gray-700">
+                    <p class="text-sm text-gray-400 mb-3">¿Te gusta esta foto? ¡Hablemos!</p>
+                    <a href="mailto:tuemail@ejemplo.com" class="block text-center bg-blue-600 hover:bg-blue-700 text-white font-semibold w-full px-4 py-2 rounded-lg transition-colors duration-200">
+                        Solicitar Cotización
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botón para cerrar el modal (global) -->
+         <button id="closeModal" class="absolute top-4 right-4 text-white hover:text-gray-300 z-10" aria-label="Cerrar modal">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+    </div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalDescription = document.getElementById('modalDescription');
+            const closeModalButton = document.getElementById('closeModal');
+            const gridPhotos = document.querySelectorAll('.grid-photo');
+
+            // Función para abrir el modal
+            const openModal = (event) => {
+                event.preventDefault();
+                const link = event.currentTarget;
+                const image = link.querySelector('img');
+                const description = link.dataset.description || "Una hermosa foto de mi portafolio. Contacta para más información.";
+
+                modalImage.src = image.src;
+                modalDescription.textContent = description;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden'; // Evita el scroll del body
+            };
+
+            // Función para cerrar el modal
+            const closeModal = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = 'auto'; // Restaura el scroll
+            };
+
+            // Asignar eventos
+            gridPhotos.forEach(photo => {
+                photo.addEventListener('click', openModal);
+            });
+
+            closeModalButton.addEventListener('click', closeModal);
+
+            // Cerrar al hacer clic fuera del contenido del modal (en el overlay)
+            modal.addEventListener('click', (event) => {
+                if (event.target === modal) {
+                    closeModal();
+                }
+            });
+            
+            // Cerrar con la tecla Escape
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && !modal.classList.contains('hidden')) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
